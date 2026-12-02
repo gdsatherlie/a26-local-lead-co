@@ -603,7 +603,7 @@ function showShare(j){
   document.getElementById('progress').style.display='block';
   document.getElementById('steps').innerHTML='<li class="text-body">Loading your report…</li>';
   try{
-    const res=await fetch('/api/report?id='+id); const j=await res.json();
+    const staff=new URLSearchParams(location.search).get('staff');const res=await fetch('/api/report?id='+id+(staff?'&staff=1':'')); const j=await res.json();
     if(!res.ok||j.error) throw new Error(j.error||'Could not load the report');
     render(j); j.reportId=id; showShare(j);
     document.getElementById('progress').style.display='none';
